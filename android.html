@@ -190,6 +190,16 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.screen{transition:none}}
 .pick{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}.pick h3{margin:0}.pick p{margin:0;color:var(--mute)}.pick .btn{margin-top:6px;align-self:flex-start}.warn{border-left-color:#f5a524}.pagehero{padding:64px 0 8px;text-align:center}.pagehero .actions{justify-content:center}.pagehero .chips{justify-content:center}
+
+.scrollhint{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:700;color:var(--brand);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow)}
+.scrollhint i{font-style:normal;display:inline-block;font-size:1.25rem;animation:bobhint 1.2s ease-in-out infinite}
+@keyframes bobhint{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+.floatdl{position:fixed;left:50%;bottom:18px;z-index:60;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 14px 30px rgba(10,116,255,.45);transition:opacity .25s,transform .25s;white-space:nowrap}
+.floatdl.off{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+.floatdl i{font-style:normal;animation:bobhint 1.2s ease-in-out infinite}
+.vidbox{margin-top:16px;display:flex;justify-content:center}
+.vidbox video{width:auto;max-width:100%;max-height:72vh;border-radius:20px;background:#000;box-shadow:var(--shadow)}
+.vidnote{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -213,6 +223,14 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
     <p class="lead">Berkas .apk untuk HP Android. Dipasang di luar Play Store, jadi ada beberapa izin yang perlu Anda setujui sekali.</p>
     <p class="meta" id="meta" role="status">Memeriksa versi terbaru...</p>
     <div class="chips" aria-label="Ringkasan"><span>Gratis</span><span>Tanpa iklan</span><span>Bisa offline</span><span>Login Google dan mode Bersama</span></div>
+    <a class="scrollhint" href="#unduh">Geser ke bawah untuk mengunduh <i aria-hidden="true">&#8595;</i></a>
+  </section>
+
+  <section class="sec rv in" id="video">
+    <p class="eyebrow">Video</p>
+    <h2>Tonton cara memasangnya</h2>
+    <p class="intro">Ikuti langkah-langkahnya lewat video singkat ini, lalu geser ke bawah untuk mengunduh.</p>
+    <div class="vidbox"><video id="vid" controls playsinline preload="metadata" src="video-pasang-android.mp4"></video><p class="vidnote" id="vidnote" hidden>Video panduan segera hadir. Sementara itu, ikuti langkah di bawah.</p></div>
   </section>
 
   <section class="sec rv in" id="pasang">
@@ -224,7 +242,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   <section class="sec rv in" id="info">
     <p class="eyebrow">Info penting</p>
     <h2>Yang perlu Anda tahu</h2>
-    <div class="card callout"><ul><li><b>Memperbarui:</b> pasang versi baru <b>di atas</b> aplikasi lama. Jangan dihapus dulu supaya data tetap ada. Di dalam aplikasi, buka Lainnya, lalu Pengaturan, dan ketuk Periksa pembaruan.</li><li>Tanpa login, data hanya ada di HP ini dan <b>hilang jika aplikasi dihapus</b>. Masuk dengan Google agar data otomatis dicadangkan dan bisa dipulihkan.</li><li>Cadangan pribadi masuk ke Google Drive Anda sendiri. Mode Bersama memakai layanan Firebase, lihat <a href="privacy.html">Kebijakan Privasi</a>.</li><li>Peringatan Play Protect dan izin sumber tidak dikenal muncul karena aplikasi dibagikan di luar Play Store.</li></ul></div>
+    <div class="card callout"><ul><li><b>Memperbarui:</b> perbaikan kecil masuk <b>otomatis</b> saat aplikasi dibuka, tanpa unduh ulang. Unduh manual hanya diperlukan saat ada versi besar (angka awal versi naik). Untuk itu pasang versi baru <b>di atas</b> aplikasi lama. Jangan dihapus dulu supaya data tetap ada. Di dalam aplikasi, buka Lainnya, lalu Pengaturan, dan ketuk Periksa pembaruan.</li><li>Tanpa login, data hanya ada di HP ini dan <b>hilang jika aplikasi dihapus</b>. Masuk dengan Google agar data otomatis dicadangkan dan bisa dipulihkan.</li><li>Cadangan pribadi masuk ke Google Drive Anda sendiri. Mode Bersama memakai layanan Firebase, lihat <a href="privacy.html">Kebijakan Privasi</a>.</li><li>Peringatan Play Protect dan izin sumber tidak dikenal muncul karena aplikasi dibagikan di luar Play Store.</li></ul></div>
   </section>
 
   <section class="sec rv in" id="unduh">
@@ -238,6 +256,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   </section>
 </div>
 </main>
+<a class="floatdl" id="floatdl" href="#unduh">Ke tombol unduh <i aria-hidden="true">&#8595;</i></a>
 
 <footer>
   <div class="wrap">
@@ -267,6 +286,13 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
     dl.removeAttribute("aria-disabled");
     meta.textContent="Belum bisa membaca versi terbaru. Tombol unduh membuka halaman rilis.";
   });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById("floatdl"),t=document.getElementById("unduh"),v=document.getElementById("vid"),n=document.getElementById("vidnote");
+  if(f&&t&&"IntersectionObserver" in window){new IntersectionObserver(function(e){f.classList.toggle("off",e[0].isIntersecting)},{threshold:.15}).observe(t)}
+  if(v){v.addEventListener("error",function(){v.hidden=true;if(n)n.hidden=false})}
 })();
 </script>
 </body>
