@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="bj-ota" content="3.0.4">
+<meta name="bj-ota" content="3.1.2">
 <meta name="bj-native" content="2.1.0">
 <script src="bj-ota.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -96,19 +96,46 @@ main{position:relative}
 .thememenu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer}
 .thememenu button[aria-pressed="true"]{background:var(--bg);font-weight:600;color:var(--brand)}
 
-:root[data-theme="light"]{--bg:transparent;--card:rgba(255,255,255,.62);--ink:#0b0b0f;--mute:rgba(60,60,67,.62);--line:rgba(60,60,67,.16);--in:#248a3d;--out:#d70015;--ac:#0a84ff;--onac:#fff;--brand:#007aff;--btn:#007aff;--edge:rgba(255,255,255,.85);--hi:rgba(255,255,255,.95);--sh:rgba(31,41,80,.10);--fill:rgba(118,118,128,.12);--nav:rgba(255,255,255,.55);--segon:#fff;--segtx:#000;--ph:rgba(60,60,67,.4);--bars:#fff;--wall:radial-gradient(70% 50% at 18% 0,#b9d6ff 0,transparent 62%),radial-gradient(60% 45% at 100% 32%,#e4cbff 0,transparent 62%),radial-gradient(70% 50% at 8% 100%,#ffd5e1 0,transparent 62%),#eef2f9;color-scheme:light}
-:root[data-theme="dark"]{--bg:transparent;--card:rgba(44,44,48,.68);--ink:#fff;--mute:rgba(235,235,245,.62);--line:rgba(84,84,88,.5);--in:#30d158;--out:#ff6961;--ac:#0a84ff;--onac:#fff;--brand:#0a84ff;--btn:#0a84ff;--edge:rgba(255,255,255,.10);--hi:rgba(255,255,255,.12);--sh:rgba(0,0,0,.45);--fill:rgba(118,118,128,.24);--nav:rgba(36,36,40,.62);--segon:#636366;--segtx:#fff;--ph:rgba(235,235,245,.35);--bars:#fff;--wall:radial-gradient(70% 45% at 15% 0,rgba(10,132,255,.28) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(94,92,230,.25) 0,transparent 60%),#000;color-scheme:dark}
-:root[data-theme="glass"]{--bg:transparent;--card:rgba(255,255,255,.16);--ink:#fff;--mute:rgba(255,255,255,.80);--line:rgba(255,255,255,.24);--in:#8cf5bb;--out:#ffb8c0;--ac:rgba(255,255,255,.22);--onac:#fff;--brand:#9bd8ff;--btn:rgba(10,132,255,.82);--edge:rgba(255,255,255,.45);--hi:rgba(255,255,255,.6);--sh:rgba(10,10,60,.32);--fill:rgba(255,255,255,.18);--nav:rgba(255,255,255,.2);--segon:rgba(255,255,255,.36);--segtx:#fff;--ph:rgba(255,255,255,.58);--bars:#1e1b4b;--wall:radial-gradient(60% 45% at 12% 8%,#7c3aed 0,transparent 62%),radial-gradient(55% 40% at 92% 26%,#06b6d4 0,transparent 62%),radial-gradient(65% 45% at 25% 96%,#ec4899 0,transparent 62%),radial-gradient(40% 30% at 88% 90%,#f59e0b 0,transparent 60%),#1e1b4b;color-scheme:dark}
+:root[data-theme="light"],.pvs[data-theme="light"]{--bg:transparent;--card:rgba(255,255,255,.62);--ink:#0b0b0f;--mute:rgba(60,60,67,.62);--line:rgba(60,60,67,.16);--in:#248a3d;--out:#d70015;--ac:#0a84ff;--onac:#fff;--brand:#007aff;--btn:#007aff;--edge:rgba(255,255,255,.85);--hi:rgba(255,255,255,.95);--sh:rgba(31,41,80,.10);--fill:rgba(118,118,128,.12);--nav:rgba(255,255,255,.55);--segon:#fff;--segtx:#000;--ph:rgba(60,60,67,.4);--bars:#fff;--wall:radial-gradient(70% 50% at 18% 0,#b9d6ff 0,transparent 62%),radial-gradient(60% 45% at 100% 32%,#e4cbff 0,transparent 62%),radial-gradient(70% 50% at 8% 100%,#ffd5e1 0,transparent 62%),#eef2f9;color-scheme:light}
+:root[data-theme="dark"],.pvs[data-theme="dark"]{--bg:transparent;--card:rgba(44,44,48,.68);--ink:#fff;--mute:rgba(235,235,245,.62);--line:rgba(84,84,88,.5);--in:#30d158;--out:#ff6961;--ac:#0a84ff;--onac:#fff;--brand:#0a84ff;--btn:#0a84ff;--edge:rgba(255,255,255,.10);--hi:rgba(255,255,255,.12);--sh:rgba(0,0,0,.45);--fill:rgba(118,118,128,.24);--nav:rgba(36,36,40,.62);--segon:#636366;--segtx:#fff;--ph:rgba(235,235,245,.35);--bars:#fff;--wall:radial-gradient(70% 45% at 15% 0,rgba(10,132,255,.28) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(94,92,230,.25) 0,transparent 60%),#000;color-scheme:dark}
+:root[data-theme="glass"],.pvs[data-theme="glass"]{--bg:transparent;--card:rgba(255,255,255,.16);--ink:#fff;--mute:rgba(255,255,255,.80);--line:rgba(255,255,255,.24);--in:#8cf5bb;--out:#ffb8c0;--ac:rgba(255,255,255,.22);--onac:#fff;--brand:#9bd8ff;--btn:rgba(10,132,255,.82);--edge:rgba(255,255,255,.45);--hi:rgba(255,255,255,.6);--sh:rgba(10,10,60,.32);--fill:rgba(255,255,255,.18);--nav:rgba(255,255,255,.2);--segon:rgba(255,255,255,.36);--segtx:#fff;--ph:rgba(255,255,255,.58);--bars:#1e1b4b;--wall:radial-gradient(60% 45% at 12% 8%,#7c3aed 0,transparent 62%),radial-gradient(55% 40% at 92% 26%,#06b6d4 0,transparent 62%),radial-gradient(65% 45% at 25% 96%,#ec4899 0,transparent 62%),radial-gradient(40% 30% at 88% 90%,#f59e0b 0,transparent 60%),#1e1b4b;color-scheme:dark}
+:root[data-pal="sakura"],.pvs[data-pal="sakura"]{--brand:#d6336c;--btn:#e0457b;--ac:#d6336c;--bsh:rgba(224,69,123,.4);--hero:linear-gradient(135deg,rgba(236,72,153,.92),rgba(244,114,182,.92));--wall:radial-gradient(70% 50% at 18% 0,#ffc9dd 0,transparent 62%),radial-gradient(60% 45% at 100% 32%,#f3d1ff 0,transparent 62%),radial-gradient(70% 50% at 8% 100%,#ffe3c4 0,transparent 62%),#fff1f6}
+:root[data-pal="mint"],.pvs[data-pal="mint"]{--brand:#0f9d77;--btn:#10a37f;--ac:#0f9d77;--bsh:rgba(16,163,127,.4);--hero:linear-gradient(135deg,rgba(16,185,129,.92),rgba(6,182,212,.92));--wall:radial-gradient(70% 50% at 18% 0,#bff5e0 0,transparent 62%),radial-gradient(60% 45% at 100% 32%,#c9eaff 0,transparent 62%),radial-gradient(70% 50% at 8% 100%,#fff2c4 0,transparent 62%),#effaf6}
+:root[data-pal="kopi"],.pvs[data-pal="kopi"]{--brand:#a1612f;--btn:#b0703a;--ac:#a1612f;--bsh:rgba(176,112,58,.4);--hero:linear-gradient(135deg,rgba(146,84,40,.94),rgba(194,120,62,.92));--wall:radial-gradient(70% 50% at 18% 0,#f3d9bd 0,transparent 62%),radial-gradient(60% 45% at 100% 32%,#e8cdb0 0,transparent 62%),radial-gradient(70% 50% at 8% 100%,#fbe9c8 0,transparent 62%),#faf3ea}
+:root[data-pal="samudra"],.pvs[data-pal="samudra"]{--brand:#38bdf8;--btn:#0ea5e9;--ac:#38bdf8;--bsh:rgba(14,165,233,.4);--hero:linear-gradient(135deg,rgba(2,132,199,.94),rgba(30,64,175,.92));--wall:radial-gradient(70% 45% at 15% 0,rgba(14,165,233,.30) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(99,102,241,.22) 0,transparent 60%),#020b14}
+:root[data-pal="hutan"],.pvs[data-pal="hutan"]{--brand:#4ade80;--btn:#16a34a;--ac:#4ade80;--bsh:rgba(22,163,74,.4);--hero:linear-gradient(135deg,rgba(21,128,61,.94),rgba(13,148,136,.92));--wall:radial-gradient(70% 45% at 15% 0,rgba(34,197,94,.26) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(20,184,166,.20) 0,transparent 60%),#030a05}
+:root[data-pal="senja"],.pvs[data-pal="senja"]{--brand:#fb923c;--btn:#f97316;--ac:#fb923c;--bsh:rgba(249,115,22,.4);--hero:linear-gradient(135deg,rgba(234,88,12,.94),rgba(219,39,119,.92));--wall:radial-gradient(70% 45% at 15% 0,rgba(249,115,22,.28) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(219,39,119,.24) 0,transparent 60%),#0d0714}
+:root[data-pal="ungu"],.pvs[data-pal="ungu"]{--brand:#c084fc;--btn:#9333ea;--ac:#c084fc;--bsh:rgba(147,51,234,.4);--hero:linear-gradient(135deg,rgba(124,58,237,.94),rgba(192,38,211,.92));--wall:radial-gradient(70% 45% at 15% 0,rgba(147,51,234,.30) 0,transparent 60%),radial-gradient(60% 40% at 100% 35%,rgba(217,70,239,.20) 0,transparent 60%),#0a0514}
+:root[data-pal="amoled"],.pvs[data-pal="amoled"]{--brand:#60a5fa;--btn:#2563eb;--ac:#60a5fa;--bsh:rgba(37,99,235,.4);--card:rgba(22,22,24,.85);--nav:rgba(16,16,18,.85);--edge:rgba(255,255,255,.08);--hero:linear-gradient(135deg,rgba(29,78,216,.94),rgba(67,56,202,.92));--wall:#000}
+:root[data-pal="aurora"],.pvs[data-pal="aurora"]{--brand:#a7f3d0;--btn:rgba(16,185,129,.82);--bsh:rgba(16,185,129,.4);--hero:linear-gradient(135deg,rgba(16,185,129,.9),rgba(6,182,212,.9));--wall:radial-gradient(60% 45% at 12% 8%,#10b981 0,transparent 62%),radial-gradient(55% 40% at 92% 26%,#22d3ee 0,transparent 62%),radial-gradient(65% 45% at 25% 96%,#6366f1 0,transparent 62%),radial-gradient(40% 30% at 88% 90%,#a3e635 0,transparent 60%),#0f2a3d}
+:root[data-pal="permen"],.pvs[data-pal="permen"]{--brand:#ffd1e8;--btn:rgba(236,72,153,.82);--bsh:rgba(236,72,153,.4);--hero:linear-gradient(135deg,rgba(236,72,153,.9),rgba(168,85,247,.9));--wall:radial-gradient(60% 45% at 12% 8%,#f472b6 0,transparent 62%),radial-gradient(55% 40% at 92% 26%,#a78bfa 0,transparent 62%),radial-gradient(65% 45% at 25% 96%,#fb7185 0,transparent 62%),radial-gradient(40% 30% at 88% 90%,#fbbf24 0,transparent 60%),#4a1d5c}
+.pvg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 14px}
+.pvt{display:block;padding:6px;border-radius:16px;border:2px solid transparent;background:rgba(127,127,127,.10);text-align:left;cursor:pointer;color:inherit;font:inherit}
+.pvt[aria-pressed="true"]{border-color:#007aff;background:rgba(0,122,255,.10)}
+.pvt b{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;padding:6px 4px 2px}
+.pvt b i{font-style:normal;color:#007aff;visibility:hidden}
+.pvt[aria-pressed="true"] b i{visibility:visible}
+.pvs{display:block;position:relative;height:118px;border-radius:12px;overflow:hidden;background:var(--wall);background-attachment:scroll;color:var(--ink)}
+.pvs .h{position:absolute;left:8px;right:8px;top:8px;height:32px;border-radius:10px;background:var(--hero,linear-gradient(135deg,rgba(10,132,255,.92),rgba(94,92,230,.92)));border:1px solid var(--edge)}
+.pvs .h:after{content:"";position:absolute;left:8px;top:9px;width:42%;height:6px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 11px 0 -1px rgba(255,255,255,.5)}
+.pvs .c{position:absolute;left:8px;right:8px;top:46px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--edge)}
+.pvs .c:before,.pvs .c:after{content:"";position:absolute;left:8px;height:5px;border-radius:3px}
+.pvs .c:before{top:8px;width:46%;background:var(--in)}
+.pvs .c:after{top:20px;width:30%;background:var(--out)}
+.pvs .n{position:absolute;left:14px;right:14px;bottom:7px;height:22px;border-radius:12px;background:var(--nav);border:1px solid var(--edge)}
+.pvs .n:before{content:"";position:absolute;left:50%;top:2px;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:var(--btn)}
+.pvs .n:after{content:"";position:absolute;left:10px;top:8px;width:22px;height:5px;border-radius:3px;background:var(--mute);box-shadow:70px 0 0 var(--mute)}
+.pvh{font-size:.78rem;opacity:.7;margin:10px 2px 2px;font-weight:600}
 :root body{background:var(--wall);background-attachment:fixed;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Plus Jakarta Sans",system-ui,sans-serif}
 :root section,:root .box,:root .themebtn{background:var(--card);border:1px solid var(--edge);border-radius:24px;-webkit-backdrop-filter:blur(var(--gb,30px)) saturate(190%);backdrop-filter:blur(var(--gb,30px)) saturate(190%);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px var(--sh)}
 :root .themebtn{border-radius:999px;box-shadow:0 4px 14px var(--sh)}
-:root #kartu .box:first-child{background:linear-gradient(135deg,rgba(10,132,255,.92),rgba(94,92,230,.92));border-color:rgba(255,255,255,.35)}
+:root #kartu .box:first-child{background:var(--hero,linear-gradient(135deg,rgba(10,132,255,.92),rgba(94,92,230,.92)));border-color:rgba(255,255,255,.35)}
 :root h1{font-size:2rem;letter-spacing:-.02em}
 :root nav{left:50%;right:auto;width:min(calc(100% - 24px),420px);bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:6px;border:1px solid var(--edge);border-radius:34px;background:var(--nav);-webkit-backdrop-filter:blur(calc(var(--gb,30px)*.93)) saturate(200%);backdrop-filter:blur(calc(var(--gb,30px)*.93)) saturate(200%);box-shadow:inset 0 1px 0 var(--hi),0 12px 32px var(--sh)}
 :root nav button{border-radius:28px;padding:8px 2px;color:var(--mute)}
 :root nav button[aria-pressed="true"]{background:var(--fill);color:var(--brand)}
-:root nav .plus,:root nav .plus[aria-pressed="true"]{background:var(--btn);color:#fff;margin:0 4px;box-shadow:0 4px 12px rgba(0,122,255,.4)}
-:root .save{background:var(--btn);color:#fff;height:50px;border-radius:999px;box-shadow:0 6px 16px rgba(0,122,255,.3)}
+:root nav .plus,:root nav .plus[aria-pressed="true"]{background:var(--btn);color:#fff;margin:0 4px;box-shadow:0 4px 12px var(--bsh,rgba(0,122,255,.4))}
+:root .save{background:var(--btn);color:#fff;height:50px;border-radius:999px;box-shadow:0 6px 16px var(--bsh,rgba(0,122,255,.3))}
 :root input,:root select{background:var(--fill);border:0;border-radius:12px;color:var(--ink)}
 :root ::placeholder{color:var(--ph)}
 :root .seg{background:var(--fill);border:0;border-radius:12px;padding:3px}
@@ -695,7 +722,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   ["Kategori bisa ditambah, diubah, dan digeser; pencarian di Riwayat dan daftar.","Categories can be added, edited, and reordered; search in History and lists."],["Aset dikelompokkan, urutan Ringkasan bisa diatur, pengaturan ikut tercadang.","Assets are grouped, the Summary order is adjustable, and settings are backed up."],["Bahasa Indonesia dan English, serta banyak mata uang.","Indonesian and English, plus many currencies."],
   ["Kurangi tagihan?","Reduce the bill?"],["Jumlah terlalu kecil untuk tagihan ini.","Amount is too small for this bill."],["Pilih paylater dulu. Kalau belum ada, pilih Paylater baru.","Choose a paylater first. If there is none, choose New paylater."],
   ["Cari…","Search…"],
-  ["Siapa","Who"],["Pembaruan kecil sudah diunduh. Tutup lalu buka aplikasi lagi untuk memakainya.","A small update was downloaded. Close and reopen the app to use it."],["Nama dan foto profilmu terlihat oleh pasangan di buku ini.","Your name and profile photo are visible to your partner in this book."],["Lihat riwayat dari","Show history from"],["Negara dan waktu","Country and time"],["Keburaman kaca","Glass blur"],["Tanpa nama barang","No item name"],["Masuk Google lagi?","Sign in to Google again?"],["Nanti saja","Later"],["Masuk sekarang","Sign in now"],["Atur foto profil","Adjust profile photo"],["Pakai foto ini","Use this photo"],["Pilih foto lain","Choose another photo"],["Bandingkan","Compare"],["Bandingkan bulan","Compare months"],["Bulan A","Month A"],["Bulan B","Month B"],["Beda","Diff"],["Selisih","Difference"],["Pengeluaran per kategori","Spending by category"],["Filter","Filter"],["Selesai mengatur","Done arranging"],["Atur isi","Edit content"],["Kartu kekayaan bersih","Net worth card"],["Daftar rincian","Detail list"],["Kartu total di atas","Total card on top"],["Itu sudah ada.","That already exists."],["Isi namanya dulu.","Enter a name first."],["Tambah","Add"],["BTC atau BBCA","BTC or BBCA"],["Tunai (","Cash ("],["Keuangan","Finance"],["Traveloka PayLater","Traveloka PayLater"],["Selesai: ","Done: "],["Mulai","Start"]
+  ["Siapa","Who"],["Semua tema…","All themes…"],["Semua tema dan pratinjau","All themes and previews"],["Pilih tema","Choose theme"],["Terang","Light"],["Gelap","Dark"],["Kaca","Glass"],["Hitam Pekat","Pure Black"],["Ungu Malam","Night Purple"],["Tema baru: Sakura, Mint, Kopi, Samudra, Hutan, Senja, Ungu Malam, Hitam Pekat, Aurora, dan Permen, lengkap dengan pratinjau. Buka lewat tombol tema atau Pengaturan.","New themes: Sakura, Mint, Kopi, Samudra, Hutan, Senja, Night Purple, Pure Black, Aurora and Candy, with previews. Open from the theme button or Settings."],["Pembaruan kecil sudah diunduh. Tutup lalu buka aplikasi lagi untuk memakainya.","A small update was downloaded. Close and reopen the app to use it."],["Nama dan foto profilmu terlihat oleh pasangan di buku ini.","Your name and profile photo are visible to your partner in this book."],["Lihat riwayat dari","Show history from"],["Negara dan waktu","Country and time"],["Keburaman kaca","Glass blur"],["Tanpa nama barang","No item name"],["Masuk Google lagi?","Sign in to Google again?"],["Nanti saja","Later"],["Masuk sekarang","Sign in now"],["Atur foto profil","Adjust profile photo"],["Pakai foto ini","Use this photo"],["Pilih foto lain","Choose another photo"],["Bandingkan","Compare"],["Bandingkan bulan","Compare months"],["Bulan A","Month A"],["Bulan B","Month B"],["Beda","Diff"],["Selisih","Difference"],["Pengeluaran per kategori","Spending by category"],["Filter","Filter"],["Selesai mengatur","Done arranging"],["Atur isi","Edit content"],["Kartu kekayaan bersih","Net worth card"],["Daftar rincian","Detail list"],["Kartu total di atas","Total card on top"],["Itu sudah ada.","That already exists."],["Isi namanya dulu.","Enter a name first."],["Tambah","Add"],["BTC atau BBCA","BTC or BBCA"],["Tunai (","Cash ("],["Keuangan","Finance"],["Traveloka PayLater","Traveloka PayLater"],["Selesai: ","Done: "],["Mulai","Start"]
   ];
   var ex={},ph=[];
   D.forEach(function(p){var k=p[0],v=p[1];if(k.length<2)return;ex[k]=v;if(/^[A-Za-zÀ-ÿ&…]+$/.test(k)&&k.indexOf(" ")<0)return;ph.push(k)});
@@ -760,7 +787,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
 
 
 <button class="themebtn" id="theme" type="button"></button>
-<div class="thememenu hide" id="themeMenu"><button type="button" data-th="light">Siang</button><button type="button" data-th="dark">Malam</button><button type="button" data-th="glass">Liquid Glass</button><button type="button" data-act="wall" style="border-top:1px solid var(--line);border-radius:0;margin-top:4px">Foto latar…</button><button type="button" data-act="wallx" id="wallDel" style="display:none">Hapus foto latar</button></div><input type="file" accept="image/*" id="wallIn" class="hide">
+<div class="thememenu hide" id="themeMenu"><button type="button" data-th="light">Siang</button><button type="button" data-th="dark">Malam</button><button type="button" data-th="glass">Liquid Glass</button><button type="button" data-act="themes" style="border-top:1px solid var(--line);border-radius:0;margin-top:4px">Semua tema…</button><button type="button" data-act="wall">Foto latar…</button><button type="button" data-act="wallx" id="wallDel" style="display:none">Hapus foto latar</button></div><input type="file" accept="image/*" id="wallIn" class="hide">
 <button class="rfbtn" id="rfBtn" type="button" title="Segarkan (F5)" aria-label="Segarkan"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
 <div class="seg" id="modebar"><button type="button" data-m="p" aria-pressed="true">Pribadi</button><button type="button" data-m="b" id="mbB" aria-pressed="false">Bersama</button></div>
 <div class="top"><button class="back hide" id="back" type="button">‹ Lainnya</button><h1 id="title"></h1></div>
@@ -975,6 +1002,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   <p class="lbl grp">Tampilan</p>
   <section>
     <div class="seg" id="stTh"><button type="button" data-st="light">Siang</button><button type="button" data-st="dark">Malam</button><button type="button" data-st="glass">Liquid Glass</button></div>
+    <div class="acts" style="margin-top:12px"><button class="sm" id="stThAll" type="button">Semua tema dan pratinjau</button></div>
     <div class="acts" style="margin-top:12px"><button class="sm" id="stWall" type="button">Foto latar…</button><button class="sm" id="stWallDel" type="button" style="display:none">Hapus foto latar</button></div>
     <label style="margin-top:14px">Keburaman kaca (seberapa buram foto latar di balik kartu)<input id="stBlur" type="range" min="0" max="60" step="1" value="30"></label>
     <div class="acts" style="margin-top:6px"><button class="sm" id="stBlurDef" type="button">Kembalikan ke bawaan</button></div>
@@ -1096,10 +1124,12 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       <li>Mode Bersama menampilkan nama dan foto profil pasangan (di Ringkasan dan daftar anggota).</li>
       <li>Pembaruan kecil (perbaikan dan penyesuaian tampilan) kini terpasang otomatis tanpa unduh ulang. Unduh manual hanya saat angka awal versi naik.</li>
       <li>Mode Bersama: nama pasangan (bukan email) tampil di daftar anggota, notifikasi saat dia mencatat atau mengubah, dan permintaan keluar. Kalau belum mengisi nama, dipakai nama akun Google-nya.</li>
+      <li>Masuk Google kini diperpanjang otomatis di latar belakang, jadi tidak perlu masuk berulang kali. Dialog "Masuk Google lagi?" hanya muncul kalau cara otomatis gagal.</li>
       <li>Update besar: pop up wajib kini mengunduh pembaruan di dalam aplikasi (ada progres), lalu langsung membuka pemasang. Berlaku untuk Android.</li>
       <li>Mencatat uang yang dipinjamkan atau hutang kini bisa langsung mengubah saldo dompet (pilih dompetnya, atau pilih "hanya mencatat" untuk pinjaman lama).</li>
       <li>Setelah aplikasi diperbarui, muncul ringkasan "Yang baru" satu kali.</li>
-      <li>Tombol "Lupa PIN?" di layar kunci kini bisa diketuk. Kalau sudah masuk Google, PIN dipulihkan lewat verifikasi akun tanpa menghapus data.</li>
+      <li>Tema baru: Sakura, Mint, Kopi, Samudra, Hutan, Senja, Ungu Malam, Hitam Pekat, Aurora, dan Permen, lengkap dengan pratinjau. Buka lewat tombol tema atau Pengaturan.</li>
+    <li>Tombol "Lupa PIN?" di layar kunci kini bisa diketuk. Kalau sudah masuk Google, PIN dipulihkan lewat verifikasi akun tanpa menghapus data.</li>
       </ul>
     <details style="margin-top:8px"><summary>Pembaruan sebelumnya</summary>
       <ul class="lbl" style="margin:8px 0 0;padding-left:18px">
@@ -1335,6 +1365,36 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       if (window.BJB && res.idToken) return window.BJB.signInWithIdToken(res.idToken).catch(function () {});
     });
   }
+  // Masuk ulang diam-diam memakai akun yang pernah dipakai (tanpa dialog). Gagal = pengguna perlu masuk manual.
+  var silentBlockUntil = 0, silentRun = null;
+  function silentLogin() {
+    if (window.BJ_WIN) return winRefresh();
+    if (!isNative || !P.SocialLogin) return Promise.reject(new Error("NEED_LOGIN"));
+    var u0 = user(); if (!u0 || !u0.email) return Promise.reject(new Error("NEED_LOGIN"));
+    if (document.querySelector && document.querySelector(".pinov.lock")) return Promise.reject(new Error("LOCKED"));
+    if (silentRun) return silentRun;
+    if (Date.now() < silentBlockUntil) return Promise.reject(new Error("NEED_LOGIN"));
+    silentRun = initLogin().then(function () {
+      return P.SocialLogin.login({ provider: "google", options: { scopes: ["email", "profile", SCOPE], forceRefreshToken: false, filterByAuthorizedAccounts: true, autoSelectEnabled: true } });
+    }).then(function (r) {
+      var res = r.result || {}, p = res.profile || {};
+      var t = res.accessToken && res.accessToken.token;
+      if (!t) throw new Error("NEED_LOGIN");
+      // akun yang terpilih harus sama dengan akun tersimpan; kalau beda, jangan timpa apa pun
+      if (p.email && String(p.email).toLowerCase() !== String(u0.email).toLowerCase()) throw new Error("NEED_LOGIN");
+      token = t; tokenExp = Date.now() + 50 * 60 * 1000;
+      ls("bj.tok", t); ls("bj.tokExp", String(tokenExp));
+      if (p.name && !u0.name) ls("bj.user", JSON.stringify({ email: u0.email, name: p.name }));
+      window.BJ_IDTOKEN = res.idToken || window.BJ_IDTOKEN || null;
+      refreshUi();
+      silentBlockUntil = 0;
+      if (window.BJB && res.idToken) window.BJB.signInWithIdToken(res.idToken).catch(function () {});
+    }).catch(function (e) {
+      silentBlockUntil = Date.now() + 30 * 60 * 1000;   // jangan mengulang terus-menerus
+      throw new Error("NEED_LOGIN");
+    }).then(function (v) { silentRun = null; return v; }, function (e) { silentRun = null; throw e; });
+    return silentRun;
+  }
   function loadSavedToken() {
     var t = ls("bj.tok"), e = +ls("bj.tokExp") || 0;
     if (t && Date.now() < e - 60000) { token = t; tokenExp = e; }
@@ -1342,7 +1402,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   function getToken(interactive) {
     if (!token) loadSavedToken();
     if (token && Date.now() < tokenExp) return Promise.resolve(token);
-    if (!interactive) return Promise.reject(new Error("NEED_LOGIN"));
+    if (!interactive) return silentLogin().then(function () { return token; });
     return doLogin(true).then(function () { return token; });
   }
 
@@ -1425,7 +1485,15 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   };
   var lastAskLogin = 0;
   function askRelogin() {
-    if (!user() || !online() || Date.now() - lastAskLogin < 30 * 60 * 1000) return Promise.resolve(false);
+    if (!user() || !online()) return Promise.resolve(false);
+    if (token && Date.now() < tokenExp) return Promise.resolve(true);
+    return silentLogin().then(function () { return true; }, function (e) {
+      if (e && e.message === "LOCKED") return false;
+      return askReloginDialog();
+    });
+  }
+  function askReloginDialog() {
+    if (Date.now() - lastAskLogin < 30 * 60 * 1000) return Promise.resolve(false);
     lastAskLogin = Date.now();
     return ask({
       icon: "lock", tone: "info", title: "Masuk Google lagi?",
@@ -1555,6 +1623,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       loadSavedToken();
       var expired = !(token && Date.now() < tokenExp);
       if (expired && ls("bj.dirty") === "1" && online() && !window.BJ_WIN) askRelogin().then(function () { return sync(false); });
+      else if (token && tokenExp - Date.now() < 10 * 60 * 1000 && online()) silentLogin().catch(function () {}).then(function () { return sync(false); });
       else sync(false);
     };
     document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
@@ -3698,6 +3767,7 @@ document.body.addEventListener("click",function(e){
 var SUBV={kategori:1,bersama:1,setelan:1,tentang:1,cadangan:1,aset:1,paylater:1,hutang:1};
 $("back").onclick=function(){show("lainnya")};
 document.body.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g){show(g.getAttribute("data-go"));renderAll()}});
+var PAL={sakura:["light","Sakura"],mint:["light","Mint"],kopi:["light","Kopi"],samudra:["dark","Samudra"],hutan:["dark","Hutan"],senja:["dark","Senja"],ungu:["dark","Ungu Malam"],amoled:["dark","Hitam Pekat"],aurora:["glass","Aurora"],permen:["glass","Permen"]};
 var SUN='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme",t);
@@ -3713,18 +3783,48 @@ $("theme").onclick=function(){
   try{localStorage.setItem("keuangan.theme",t)}catch(e){}
   applyTheme(t);
 };
+function curPal(){var p="";try{p=localStorage.getItem("bj.pal")||""}catch(e){}return PAL[p]?p:""}
+function setPal(id,base){
+  try{
+    if(id&&PAL[id]){localStorage.setItem("keuangan.theme",PAL[id][0]);localStorage.setItem("bj.pal",id)}
+    else{localStorage.setItem("keuangan.theme",base||"light");localStorage.removeItem("bj.pal")}
+  }catch(e){}
+  applyTheme(id&&PAL[id]?PAL[id][0]:(base||"light"));
+}
 function applyTheme(t){
   var G='<svg class="i" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>';
   var TN={light:["Siang",SUN],dark:["Malam",MOON],glass:["Glass",G]};
   if(!TN[t])t="light";
+  var pl=curPal(),nm=TN[t][0];
+  if(pl&&PAL[pl][0]!==t)pl="";
   document.documentElement.setAttribute("data-theme",t);
-  $("theme").innerHTML=TN[t][1]+TN[t][0];
-  $("theme").setAttribute("aria-label","Pilih tema, sekarang "+TN[t][0]);
+  if(pl){document.documentElement.setAttribute("data-pal",pl);nm=PAL[pl][1]}else document.documentElement.removeAttribute("data-pal");
+  $("theme").innerHTML=TN[t][1]+nm;
+  $("theme").setAttribute("aria-label","Pilih tema, sekarang "+nm);
   applyWall();
-  [].forEach.call($("themeMenu").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-th")===t)});
+  [].forEach.call($("themeMenu").children,function(b){if(b.getAttribute("data-th"))b.setAttribute("aria-pressed",!pl&&b.getAttribute("data-th")===t)});
 }
 $("theme").onclick=function(e){e.stopPropagation();$("themeMenu").classList.toggle("hide")};
-$("themeMenu").onclick=function(e){var t=e.target.getAttribute("data-th");if(t){try{localStorage.setItem("keuangan.theme",t)}catch(x){}applyTheme(t);$("themeMenu").classList.add("hide")}};
+$("themeMenu").onclick=function(e){var t=e.target.getAttribute("data-th");if(t){setPal("",t);$("themeMenu").classList.add("hide")}else if(e.target.getAttribute("data-act")==="themes"){$("themeMenu").classList.add("hide");openThemes()}};
+function openThemes(){
+  var grp=[["light","Terang"],["dark","Gelap"],["glass","Kaca"]],base={light:"Siang",dark:"Malam",glass:"Liquid Glass"},h="",cur=curPal(),ct=curTheme();
+  grp.forEach(function(g2){
+    h+='<div class="pvh">'+g2[1]+'</div><div class="pvg">';
+    var items=[["",base[g2[0]]]];
+    Object.keys(PAL).forEach(function(k){if(PAL[k][0]===g2[0])items.push([k,PAL[k][1]])});
+    items.forEach(function(it){
+      var on=it[0]?cur===it[0]:(!cur&&ct===g2[0]);
+      h+='<button type="button" class="pvt" data-pv="'+it[0]+'" data-pb="'+g2[0]+'" aria-pressed="'+on+'"><span class="pvs" data-theme="'+g2[0]+'"'+(it[0]?' data-pal="'+it[0]+'"':'')+'><span class="h"></span><span class="c"></span><span class="n"></span></span><b>'+esc(it[1])+'<i>✓</i></b></button>';
+    });
+    h+='</div>';
+  });
+  bjSheet("Pilih tema",h,function(e,ov){
+    var b=e.target.closest&&e.target.closest("[data-pv]");if(!b)return;
+    setPal(b.getAttribute("data-pv"),b.getAttribute("data-pb"));
+    [].forEach.call(ov.querySelectorAll("[data-pv]"),function(x){x.setAttribute("aria-pressed",x===b)});
+  });
+}
+window.BJ_THEMES=openThemes;
 document.addEventListener("click",function(){$("themeMenu").classList.add("hide")});
 applyTheme(document.documentElement.getAttribute("data-theme"));
 function applyWall(){
@@ -4058,7 +4158,7 @@ document.addEventListener("click",function(e){
   }
   wire("cn","num");wire("cm","txt");
 })();
-var EXTK=["bj.name","keuangan.walldim","keuangan.theme","bj.fs","bj.wblur","bj.cur","bj.tz","bj.country","bj.lang","bj.order","bj.show","bj.eye","bj.topP"],EXTI=["bj.photo","keuangan.wall"],extT=0,applyingExt=false;
+var EXTK=["bj.name","keuangan.walldim","keuangan.theme","bj.pal","bj.fs","bj.wblur","bj.cur","bj.tz","bj.country","bj.lang","bj.order","bj.show","bj.eye","bj.topP"],EXTI=["bj.photo","keuangan.wall"],extT=0,applyingExt=false;
 function getExt(full){var e={};EXTK.forEach(function(k){var v=lsg(k);if(v!=null)e[k]=v;else if(k==="bj.name")e[k]=""});if(full)EXTI.forEach(function(k){var v=lsg(k);if(v!=null)e[k]=v});return e}
 /* simpan gambar ke localStorage; kalau penuh, kecilkan bertahap */
 function storeImg(k,d){
@@ -4102,7 +4202,7 @@ window.BJ_APPLY=function(j){var raw=JSON.parse(j);if(raw&&raw.ext)applyExt(raw.e
 window.BJ_RESET=function(){var f=fresh(),j=JSON.stringify(f);try{localStorage.setItem(KEY,j)}catch(e){}if(MODE==="b"){PSAVE=f;return}S=f;lastJ=j;fillSelects();renderAll()};
 
 /* ===== Cadangan tampilan (foto profil, foto latar, tema, pengaturan) ===== */
-var LOOKK=["bj.name","keuangan.walldim","keuangan.theme","bj.fs","bj.wblur","bj.cur","bj.tz","bj.country","bj.lang","bj.order","bj.show","bj.eye","bj.topP","bj.lockAfter"];
+var LOOKK=["bj.name","keuangan.walldim","keuangan.theme","bj.pal","bj.fs","bj.wblur","bj.cur","bj.tz","bj.country","bj.lang","bj.order","bj.show","bj.eye","bj.topP","bj.lockAfter"];
 function lookGet(){var o={};LOOKK.concat(EXTI).forEach(function(k){var v=lsg(k);if(v!=null&&v!=="")o[k]=v});return {app:"batas-jajan",kind:"look",v:1,at:Date.now(),ext:o}}
 function lookApply(b){
   var e=b&&b.ext;if(!e||typeof e!=="object")return Promise.reject(new Error("Berkas ini bukan cadangan tampilan Batas Jajan."));
@@ -4642,7 +4742,7 @@ function stDefault(){
   bjAsk({icon:"restore",tone:"warn",title:"Kembalikan pengaturan?",text:"Datamu tidak dihapus.\nTema, ukuran huruf, foto latar, tampilan ringkasan, dan PIN akan kembali ke bawaan.",ok:"Ya, kembalikan"}).then(function(ok){if(ok)stDefaultRun()});
 }
 function stDefaultRun(){
-  ["keuangan.theme","keuangan.wall","keuangan.walldim","bj.wblur","bj.fs","bj.eye","bj.topP","bj.order","bj.pin","bj.pinLen","bj.bio","bj.lockAfter","bj.pinLock","bj.lang","bj.hide.p","bj.hide.b","bj.show","bj.show.b"].forEach(function(k){lss(k,null)});
+  ["keuangan.theme","bj.pal","keuangan.wall","keuangan.walldim","bj.wblur","bj.fs","bj.eye","bj.topP","bj.order","bj.pin","bj.pinLen","bj.bio","bj.lockAfter","bj.pinLock","bj.lang","bj.hide.p","bj.hide.b","bj.show","bj.show.b"].forEach(function(k){lss(k,null)});
   S.hid={};if(MODE!=="b")save();
   location.reload();
 }
@@ -4888,7 +4988,7 @@ g("wfGo").onclick=go;
 g("wfName").addEventListener("keydown",function(e){if(e.key==="Enter")go()});
 /* ===== ISI DI SINI (boleh dikosongkan; yang kosong tampil "Belum diatur") ===== */
 var CFG={
-  version:"3.0.4",
+  version:"3.1.2",
   updateUrl:"https://randteritorial.github.io/batas-jajan-info/versi.json",    // alamat file JSON versi terbaru, contoh: {"version":"1.1.0","url":"https://...apk","notes":"Perbaikan kecil"}
   shareUrl:"https://bit.ly/BatasJajan-Teritorial",   // link bagikan (Bitly); kosongkan untuk memakai link situs
   siteUrl:"https://randteritorial.github.io/batas-jajan-info/#unduh",  // halaman unduhan; dibuka di browser saat ada pembaruan
@@ -5090,9 +5190,10 @@ g("abUpd").onclick=function(){
   }).catch(function(){m.textContent="Tidak bisa memeriksa pembaruan. Periksa koneksi internet Anda."});
 };
 /* tema dan foto latar dari Pengaturan: memakai tombol yang sudah ada */
-function syncTh(){var t=document.documentElement.getAttribute("data-theme");[].forEach.call(g("stTh").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-st")===t)})}
+function syncTh(){var t=document.documentElement.getAttribute("data-theme"),p=document.documentElement.getAttribute("data-pal");[].forEach.call(g("stTh").children,function(b){b.setAttribute("aria-pressed",!p&&b.getAttribute("data-st")===t)})}
+g("stThAll").onclick=function(){openThemes()};
 g("stTh").onclick=function(e){var t=e.target.getAttribute("data-st");if(!t)return;var b=document.querySelector('#themeMenu [data-th="'+t+'"]');if(b)b.click()};
-new MutationObserver(syncTh).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});syncTh();
+new MutationObserver(syncTh).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","data-pal"]});syncTh();
 g("stWall").onclick=function(){var b=document.querySelector('#themeMenu [data-act="wall"]');if(b)b.click()};
 g("stWallDel").onclick=function(){g("wallDel").click()};
 (function(){
