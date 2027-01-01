@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="bj-ota" content="3.0.3">
+<meta name="bj-ota" content="3.1.1">
 <meta name="bj-native" content="2.1.0">
 <script src="bj-ota.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1096,6 +1096,8 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       <li>Mode Bersama menampilkan nama dan foto profil pasangan (di Ringkasan dan daftar anggota).</li>
       <li>Pembaruan kecil (perbaikan dan penyesuaian tampilan) kini terpasang otomatis tanpa unduh ulang. Unduh manual hanya saat angka awal versi naik.</li>
       <li>Mode Bersama: nama pasangan (bukan email) tampil di daftar anggota, notifikasi saat dia mencatat atau mengubah, dan permintaan keluar. Kalau belum mengisi nama, dipakai nama akun Google-nya.</li>
+      <li>Masuk Google kini diperpanjang otomatis di latar belakang, jadi tidak perlu masuk berulang kali. Dialog "Masuk Google lagi?" hanya muncul kalau cara otomatis gagal.</li>
+      <li>Update besar: pop up wajib kini mengunduh pembaruan di dalam aplikasi (ada progres), lalu langsung membuka pemasang. Berlaku untuk Android.</li>
       <li>Mencatat uang yang dipinjamkan atau hutang kini bisa langsung mengubah saldo dompet (pilih dompetnya, atau pilih "hanya mencatat" untuk pinjaman lama).</li>
       <li>Setelah aplikasi diperbarui, muncul ringkasan "Yang baru" satu kali.</li>
       <li>Tombol "Lupa PIN?" di layar kunci kini bisa diketuk. Kalau sudah masuk Google, PIN dipulihkan lewat verifikasi akun tanpa menghapus data.</li>
@@ -1334,6 +1336,36 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       if (window.BJB && res.idToken) return window.BJB.signInWithIdToken(res.idToken).catch(function () {});
     });
   }
+  // Masuk ulang diam-diam memakai akun yang pernah dipakai (tanpa dialog). Gagal = pengguna perlu masuk manual.
+  var silentBlockUntil = 0, silentRun = null;
+  function silentLogin() {
+    if (window.BJ_WIN) return winRefresh();
+    if (!isNative || !P.SocialLogin) return Promise.reject(new Error("NEED_LOGIN"));
+    var u0 = user(); if (!u0 || !u0.email) return Promise.reject(new Error("NEED_LOGIN"));
+    if (document.querySelector && document.querySelector(".pinov.lock")) return Promise.reject(new Error("LOCKED"));
+    if (silentRun) return silentRun;
+    if (Date.now() < silentBlockUntil) return Promise.reject(new Error("NEED_LOGIN"));
+    silentRun = initLogin().then(function () {
+      return P.SocialLogin.login({ provider: "google", options: { scopes: ["email", "profile", SCOPE], forceRefreshToken: false, filterByAuthorizedAccounts: true, autoSelectEnabled: true } });
+    }).then(function (r) {
+      var res = r.result || {}, p = res.profile || {};
+      var t = res.accessToken && res.accessToken.token;
+      if (!t) throw new Error("NEED_LOGIN");
+      // akun yang terpilih harus sama dengan akun tersimpan; kalau beda, jangan timpa apa pun
+      if (p.email && String(p.email).toLowerCase() !== String(u0.email).toLowerCase()) throw new Error("NEED_LOGIN");
+      token = t; tokenExp = Date.now() + 50 * 60 * 1000;
+      ls("bj.tok", t); ls("bj.tokExp", String(tokenExp));
+      if (p.name && !u0.name) ls("bj.user", JSON.stringify({ email: u0.email, name: p.name }));
+      window.BJ_IDTOKEN = res.idToken || window.BJ_IDTOKEN || null;
+      refreshUi();
+      silentBlockUntil = 0;
+      if (window.BJB && res.idToken) window.BJB.signInWithIdToken(res.idToken).catch(function () {});
+    }).catch(function (e) {
+      silentBlockUntil = Date.now() + 30 * 60 * 1000;   // jangan mengulang terus-menerus
+      throw new Error("NEED_LOGIN");
+    }).then(function (v) { silentRun = null; return v; }, function (e) { silentRun = null; throw e; });
+    return silentRun;
+  }
   function loadSavedToken() {
     var t = ls("bj.tok"), e = +ls("bj.tokExp") || 0;
     if (t && Date.now() < e - 60000) { token = t; tokenExp = e; }
@@ -1341,7 +1373,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   function getToken(interactive) {
     if (!token) loadSavedToken();
     if (token && Date.now() < tokenExp) return Promise.resolve(token);
-    if (!interactive) return Promise.reject(new Error("NEED_LOGIN"));
+    if (!interactive) return silentLogin().then(function () { return token; });
     return doLogin(true).then(function () { return token; });
   }
 
@@ -1424,7 +1456,15 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
   };
   var lastAskLogin = 0;
   function askRelogin() {
-    if (!user() || !online() || Date.now() - lastAskLogin < 30 * 60 * 1000) return Promise.resolve(false);
+    if (!user() || !online()) return Promise.resolve(false);
+    if (token && Date.now() < tokenExp) return Promise.resolve(true);
+    return silentLogin().then(function () { return true; }, function (e) {
+      if (e && e.message === "LOCKED") return false;
+      return askReloginDialog();
+    });
+  }
+  function askReloginDialog() {
+    if (Date.now() - lastAskLogin < 30 * 60 * 1000) return Promise.resolve(false);
     lastAskLogin = Date.now();
     return ask({
       icon: "lock", tone: "info", title: "Masuk Google lagi?",
@@ -1554,6 +1594,7 @@ if(window.BJ_SWAPPING)throw new Error("BJ_SWAPPING");
       loadSavedToken();
       var expired = !(token && Date.now() < tokenExp);
       if (expired && ls("bj.dirty") === "1" && online() && !window.BJ_WIN) askRelogin().then(function () { return sync(false); });
+      else if (token && tokenExp - Date.now() < 10 * 60 * 1000 && online()) silentLogin().catch(function () {}).then(function () { return sync(false); });
       else sync(false);
     };
     document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
@@ -4887,7 +4928,7 @@ g("wfGo").onclick=go;
 g("wfName").addEventListener("keydown",function(e){if(e.key==="Enter")go()});
 /* ===== ISI DI SINI (boleh dikosongkan; yang kosong tampil "Belum diatur") ===== */
 var CFG={
-  version:"3.0.3",
+  version:"3.1.1",
   updateUrl:"https://randteritorial.github.io/batas-jajan-info/versi.json",    // alamat file JSON versi terbaru, contoh: {"version":"1.1.0","url":"https://...apk","notes":"Perbaikan kecil"}
   shareUrl:"https://bit.ly/BatasJajan-Teritorial",   // link bagikan (Bitly); kosongkan untuk memakai link situs
   siteUrl:"https://randteritorial.github.io/batas-jajan-info/#unduh",  // halaman unduhan; dibuka di browser saat ada pembaruan
@@ -4952,30 +4993,121 @@ g("abList").addEventListener("click",function(e){
   openUrl(r[3]);
 });
 
+/* Pop up pembaruan: unduh APK di dalam aplikasi (Android) lalu pasang. Di Windows dan lainnya membuka halaman unduhan. */
+(function(){
+  var P=null;
+  function plugin(){
+    if(P!==null)return P||null;
+    try{var C=window.Capacitor;
+      if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==="android")P=C.registerPlugin?C.registerPlugin("BJInstaller"):(C.Plugins&&C.Plugins.BJInstaller)||false;
+      else P=false}catch(e){P=false}
+    return P||null;
+  }
+  function mb(b){return (b/1048576).toFixed(1).replace(".",",")}
+  window.BJ_UPDUI=function(o){
+    var id=o.force?"bjForce":"bjUpd";
+    if(document.getElementById(id))return;
+    var pl=plugin(),canIn=!!(pl&&o.url);
+    var ov=document.createElement("div");ov.id=id;
+    ov.style.cssText="position:fixed;inset:0;z-index:99999;background:"+(o.force?"#070b16":"rgba(7,11,22,.88)")+";color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:system-ui,sans-serif";
+    var B="width:100%;padding:14px;border:0;border-radius:14px;font-weight:700;font-size:16px;",B2="width:100%;margin-top:10px;padding:12px;border:1px solid #fff4;border-radius:14px;background:none;color:#fff;font-size:15px";
+    ov.innerHTML='<div style="max-width:340px;width:100%"><div style="font-size:46px">\u2B06\uFE0F</div>'+
+      '<h2 id="bjUt" style="margin:12px 0 8px"></h2><p id="bjUp" style="opacity:.8;line-height:1.5;margin:0 0 18px;white-space:pre-line"></p>'+
+      '<div id="bjUbar" style="display:none;height:10px;border-radius:6px;background:#fff2;overflow:hidden;margin:0 0 8px"><div id="bjUfill" style="height:100%;width:0;background:#22c55e;transition:width .2s"></div></div>'+
+      '<p id="bjUnum" style="display:none;font-size:13px;opacity:.8;margin:0 0 14px"></p>'+
+      '<button id="bjUgo" type="button" style="'+B+'background:#22c55e;color:#04210f"></button>'+
+      '<button id="bjUalt" type="button" style="'+B2+'"></button>'+
+      '<button id="bjUx" type="button" style="'+B2+'"></button>'+
+      '<p id="bjUm" style="opacity:.75;font-size:13px;min-height:18px;margin:12px 0 0"></p></div>';
+    document.body.appendChild(ov);
+    var $=function(k){return ov.querySelector("#"+k)};
+    var state="idle",total=0;
+    function set(t,p,go,alt,x){
+      $("bjUt").textContent=t;$("bjUp").textContent=p;
+      var g=$("bjUgo"),a=$("bjUalt"),c=$("bjUx");
+      g.textContent=go||"";g.style.display=go?"block":"none";
+      a.textContent=alt||"";a.style.display=alt?"block":"none";
+      c.textContent=x||"";c.style.display=x?"block":"none";
+    }
+    function bar(on,loaded,tot){
+      $("bjUbar").style.display=on?"block":"none";$("bjUnum").style.display=on?"block":"none";
+      if(!on)return;
+      var pc=tot>0?Math.min(100,Math.round(loaded*100/tot)):0;
+      $("bjUfill").style.width=(tot>0?pc:5)+"%";
+      $("bjUnum").textContent=tot>0?mb(loaded)+" MB dari "+mb(tot)+" MB ("+pc+"%)":mb(loaded)+" MB";
+    }
+    function close(){ov.remove()}
+    function idle(){
+      state="idle";bar(false);$("bjUm").textContent="";
+      var head=o.force?"Wajib update dulu":"Versi baru tersedia";
+      var txt=o.force?"Versi aplikasimu ("+CFG.version+") sudah terlalu lama. Pasang versi terbaru ("+o.ver+") supaya aplikasi bisa dipakai lagi. Data kamu tidak dihapus oleh update.":"Batas Jajan "+o.ver+" sudah tersedia."+(o.notes?"\n"+o.notes:"");
+      if(canIn)set(head,txt,"Unduh dan pasang"+(o.ver?" "+o.ver:""),o.force?"Saya sudah update, cek lagi":"",o.force?"":"Nanti saja");
+      else set(head,txt,"Buka halaman unduhan",o.force?"Saya sudah update, cek lagi":"",o.force?"":"Nanti saja");
+    }
+    function showErr(msg){
+      state="err";bar(false);
+      set("Unduhan belum berhasil","Periksa internet lalu coba lagi.","Coba lagi","Unduh lewat browser",o.force?"":"Tutup");
+      $("bjUm").textContent=msg||"";
+    }
+    function doInstall(){
+      $("bjUm").textContent="Membuka pemasang...";
+      pl.install().then(function(r){
+        if(r&&r.needPermission){$("bjUm").textContent="Aktifkan izin \"Izinkan dari sumber ini\" untuk Batas Jajan, lalu kembali ke sini dan tekan Pasang lagi."}
+        else $("bjUm").textContent="Ikuti layar pemasangan dari Android. Kalau batal, tekan Pasang lagi.";
+      }).catch(function(e){$("bjUm").textContent=(e&&e.message)||"Pemasang tidak bisa dibuka. Coba unduh lewat browser."});
+    }
+    function download(){
+      state="dl";total=0;
+      set("Mengunduh pembaruan","Jangan tutup aplikasi sampai selesai.","","","Batal");bar(true,0,0);$("bjUm").textContent="";
+      var h=null;
+      var done=function(){try{if(h&&h.remove)h.remove()}catch(e){}};
+      pl.addListener("progress",function(e){if(state==="dl")bar(true,e.loaded||0,e.total||0)}).then(function(x){h=x});
+      pl.download({url:o.url}).then(function(){
+        done();state="done";bar(false);
+        set("Unduhan selesai","Tekan Pasang untuk melanjutkan. Data kamu tidak dihapus.","Pasang sekarang","Unduh ulang",o.force?"":"Nanti saja");
+        doInstall();
+      }).catch(function(e){done();if(state==="cancel"){idle();return}showErr((e&&e.message)||"")});
+    }
+    $("bjUgo").onclick=function(){
+      if(state==="done"){doInstall();return}
+      if(!canIn){openExt(CFG.siteUrl);return}
+      download();
+    };
+    $("bjUalt").onclick=function(){
+      if(state==="err"){openExt(o.url||CFG.siteUrl);return}
+      if(state==="done"){download();return}
+      if(o.force&&o.onRecheck)o.onRecheck(function(t){$("bjUm").textContent=t});
+    };
+    $("bjUx").onclick=function(){
+      if(state==="dl"){state="cancel";try{pl.cancel()}catch(e){}return}
+      close();
+    };
+    idle();
+    o.handle={close:close,msg:function(t){var m=$("bjUm");if(m)m.textContent=t}};
+  };
+})();
+
 /* wajib update: kalau angka depan versi terbaru lebih besar, atau versi sekarang di bawah "min" di versi.json */
 (function(){
   function maj(v){return parseInt(String(v||"0").split(".")[0],10)||0}
   function need(j){var nv=String(j.version||""),mn=String(j.min||"");
     if(mn&&cmp(CFG.version,mn)<0)return mn;
     if(nv&&maj(nv)>maj(CFG.version))return nv;return ""}
+  var FU="";try{FU=localStorage.getItem("bj.forceUrl")||""}catch(e){}
   function show(v){
     if(document.getElementById("bjForce"))return;
-    var o=document.createElement("div");o.id="bjForce";
-    o.style.cssText="position:fixed;inset:0;z-index:99999;background:#070b16;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:system-ui,sans-serif";
-    o.innerHTML='<div style="max-width:340px"><div style="font-size:46px">⬆️</div><h2 style="margin:12px 0 8px">Wajib update dulu</h2><p style="opacity:.8;line-height:1.5;margin:0 0 20px">Versi aplikasimu ('+CFG.version+') sudah terlalu lama. Unduh versi terbaru ('+v+') supaya aplikasi bisa dipakai lagi. Data kamu tidak dihapus oleh update.</p><button id="bjFu" style="width:100%;padding:14px;border:0;border-radius:14px;background:#22c55e;color:#04210f;font-weight:700;font-size:16px">Unduh versi terbaru</button><button id="bjFc" style="width:100%;margin-top:10px;padding:12px;border:1px solid #fff4;border-radius:14px;background:none;color:#fff;font-size:15px">Saya sudah update, cek lagi</button><p id="bjFm" style="opacity:.7;font-size:13px;min-height:18px"></p></div>';
-    document.body.appendChild(o);
-    document.getElementById("bjFu").onclick=function(){openExt(CFG.siteUrl)};
-    document.getElementById("bjFc").onclick=function(){check(true)};
+    window.BJ_UPDUI({force:true,ver:v,url:FU,onRecheck:function(say){say("Memeriksa...");check(true,say)}});
   }
-  function check(manual){
+  function check(manual,say){
     if(!CFG.updateUrl)return;
     fetch(CFG.updateUrl,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       var n=need(j);
-      try{if(n)localStorage.setItem("bj.force",n);else localStorage.removeItem("bj.force")}catch(e){}
+      FU=String(j.url||"");
+      try{if(n){localStorage.setItem("bj.force",n);localStorage.setItem("bj.forceUrl",FU)}else{localStorage.removeItem("bj.force");localStorage.removeItem("bj.forceUrl")}}catch(e){}
       var o=document.getElementById("bjForce");
-      if(n)show(n);else if(o)o.remove();
-      if(manual&&n){var m=document.getElementById("bjFm");if(m)m.textContent="Versi ini masih lama. Pasang dulu versi terbaru."}
-    }).catch(function(){var m=document.getElementById("bjFm");if(manual&&m)m.textContent="Tidak bisa memeriksa. Periksa internet."});
+      if(n&&!o)show(n);else if(!n&&o)o.remove();
+      if(manual&&n&&say)say("Versi ini masih lama. Pasang dulu versi terbaru.");
+    }).catch(function(){if(manual&&say)say("Tidak bisa memeriksa. Periksa internet.")});
   }
   var s="";try{s=localStorage.getItem("bj.force")||""}catch(e){}
   if(s&&cmp(CFG.version,s)<0)show(s);else if(s){try{localStorage.removeItem("bj.force")}catch(e){}}
@@ -4990,7 +5122,7 @@ g("abUpd").onclick=function(){
     var nv=String(j.version||"");
     if(cmp(nv,CFG.version)>0){
       m.textContent="Versi baru "+nv+" tersedia."+(j.notes?" "+j.notes:"");
-      go.style.display="inline-block";go.onclick=function(){openExt(CFG.siteUrl)};setTimeout(function(){openExt(CFG.siteUrl)},900)
+      go.style.display="inline-block";go.onclick=function(){window.BJ_UPDUI({force:false,ver:nv,url:String(j.url||""),notes:String(j.notes||"")})};window.BJ_UPDUI({force:false,ver:nv,url:String(j.url||""),notes:String(j.notes||"")})
     }else{
       m.textContent="Aplikasi sudah versi terbaru ("+CFG.version+").";
       if(window.BJ_OTA)BJ_OTA.check().then(function(r){if(r==="baru")m.textContent="Pembaruan kecil sudah diunduh. Tutup lalu buka aplikasi lagi untuk memakainya."})
